@@ -10,15 +10,30 @@
   <meta property="og:description" content="Sistemas, SaaS e plataformas completas para negócios. Disponível para projetos freelance." />
   <meta property="og:type" content="website" />
 
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>V</text></svg>" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="container">
 
-    <header class="hero">
+  <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
+
+  <nav class="navbar" id="navbar">
+    <span class="navbar-brand">VO</span>
+    <div class="navbar-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#stack">Stack</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </nav>
+
+  <main class="container" id="main-content">
+
+    <header class="hero reveal">
       <h1>Vinicius Henrique<br />Batista de Oliveira</h1>
       <p class="lead">
         Desenvolvedor full stack focado em aplicações web modernas e soluções digitais,
@@ -34,7 +49,7 @@
       </div>
     </header>
 
-    <section class="section">
+    <section class="section reveal" id="sobre">
       <p class="section-label">Sobre</p>
       <p class="about-text">
         Construo plataformas completas — do banco de dados ao frontend — para negócios que precisam
@@ -43,12 +58,12 @@
       </p>
     </section>
 
-    <section class="section">
-      <p class="section-label">Projetos selecionados</p>
+    <section class="section" id="projetos">
+      <p class="section-label reveal">Projetos selecionados</p>
 
       <div class="projects-grid">
 
-      <article class="project">
+      <article class="project reveal">
         <div class="project-info">
           <div class="project-header">
             <h2>Vargas Imóveis</h2>
@@ -76,7 +91,7 @@
         </div>
       </article>
 
-      <article class="project">
+      <article class="project reveal">
         <div class="project-info">
           <div class="project-header">
             <h2>OzIngressos</h2>
@@ -101,10 +116,12 @@
         <div class="project-gallery">
           <img src="assets/oz-1.png" alt="Home OzIngressos" loading="lazy" />
           <img src="assets/oz-4.png" alt="Dashboard do produtor OzIngressos" loading="lazy" />
+          <img src="assets/oz-2.png" alt="Página de evento OzIngressos" loading="lazy" />
+          <img src="assets/oz-3.png" alt="Checkout OzIngressos" loading="lazy" />
         </div>
       </article>
 
-      <article class="project">
+      <article class="project reveal">
         <div class="project-info">
           <div class="project-header">
             <h2>Memora</h2>
@@ -134,7 +151,7 @@
 
     </section>
 
-    <section class="section">
+    <section class="section reveal" id="stack">
       <p class="section-label">Stack</p>
       <div class="stack-grid">
         <div class="stack-card">
@@ -172,7 +189,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section reveal" id="contato">
       <p class="section-label">Contato</p>
       <div class="contact">
         <h2>Vamos conversar sobre seu projeto?</h2>
@@ -190,6 +207,9 @@
           <a href="https://github.com/vinioliveira04" class="btn btn-secondary" target="_blank" rel="noopener">
             GitHub
           </a>
+          <a href="https://www.linkedin.com/in/vin%C3%ADcius-oliveira-b954801b5" class="btn btn-secondary" target="_blank" rel="noopener">
+            LinkedIn
+          </a>
         </div>
       </div>
     </section>
@@ -199,5 +219,53 @@
     </footer>
 
   </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" aria-label="Fechar">&times;</button>
+    <img class="lightbox-img" id="lightbox-img" alt="" />
+  </div>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const current = window.scrollY;
+      navbar.classList.toggle('navbar-scrolled', current > 40);
+      navbar.classList.toggle('navbar-hidden', current > lastScroll && current > 200);
+      lastScroll = current;
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.project-gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('lightbox-active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    function closeLightbox() {
+      lightbox.classList.remove('lightbox-active');
+      document.body.style.overflow = '';
+    }
+    lightbox.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>
